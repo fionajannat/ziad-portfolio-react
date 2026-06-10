@@ -1,0 +1,292 @@
+body {
+  background-color: #0d0d0d;
+  color: #c9d1d9;
+  font-family: "Fira Code", monospace;
+  font-size: 16px;
+  line-height: 1.8;
+  scroll-snap-type: y mandatory;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 100vh;
+  /* display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start; */
+  overflow-x: hidden;
+  padding: 40px 10px;
+  /* padding-left: 280px; */
+}
+.terminal {
+  margin: 40px auto;
+  background-color: #161b22;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgb(127, 236, 127);
+  overflow: hidden;
+  width: 90%;
+  max-width: 900px;
+  padding: 20px;
+  overflow: auto;
+}
+
+.terminal-header {
+  background-color: #2a2a2a;
+  padding: 10px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #444;
+  /* position: relative; */
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  margin: 0 5px 0 0;
+}
+
+.red {
+  background-color: #ff5f56;
+}
+.yellow {
+  background-color: #ffbd2e;
+}
+.green {
+  background-color: #27c93f;
+}
+#terminal-sdots {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.terminal-title {
+  margin-left: 30%;
+  font-weight: bold;
+  margin-right: 20px;
+  color: #33ff33;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-y: auto;
+  max-height: 90vh;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.terminal-body {
+  padding: 25px 30px;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.prompt {
+  color: #39ff14;
+  font-weight: bold;
+}
+
+.path {
+  color: #00bcd4;
+}
+.cursor {
+  display: inline-block;
+  background: #33ff33;
+  width: 10px;
+  height: 1rem;
+  animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+  0%,
+  50%,
+  100% {
+    opacity: 1;
+  }
+  25%,
+  75% {
+    opacity: 0;
+  }
+}
+main-content {
+  display: none;
+  opacity: 0;
+}
+.section {
+  margin-bottom: 30px;
+}
+
+.resume-btn {
+  margin-left: auto;
+  background-color: #00e676;
+  color: #0d1117;
+  font-weight: bold;
+  padding: 6px 12px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-family: "Fira Code", monospace;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+.resume-btn:hover {
+  background-color: #00c96d;
+  text-decoration: underline;
+}
+
+a {
+  color: #00ffff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  color: #f8f9f9;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 8px;
+  margin: 10px 0 20px;
+}
+
+.exit-msg {
+  color: #ff3333;
+  margin-top: 25px;
+}
+
+.blinking {
+  animation: blink 1s step-start infinite;
+}
+.command {
+  color: #ffcc00;
+  font-weight: 600;
+  font-size: 17px;
+  font-family: "Courier New", monospace;
+  animation: fadeInLeft 0.5s ease-in-out;
+}
+.work-date {
+  color: #00ffff;
+  font-size: 14px;
+  font-style: italic;
+}
+.company {
+  font-weight: bold;
+  color: tomato;
+}
+
+.company-heading {
+  font-size: 22px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 90px;
+  /* grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 10px 90px;; */
+  margin-top: 25px;
+}
+
+.contact-item {
+  font-family: "Fira Code", monospace;
+  color: #00ff88;
+}
+.contact-item a {
+  color: #58a6ff;
+  text-decoration: none;
+}
+.contact-item a:hover,
+.no:hover {
+  text-decoration: underline;
+}
+.no {
+  color: #58a6ff;
+}
+.footer-credit {
+  position: relative;
+  right: 10px;
+  bottom: 0;
+  margin-left: auto;
+  text-align: right;
+  font-size: 18px;
+  color: #888;
+  font-family: monospace;
+}
+
+.footer-credit a {
+  color: #6cf;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.footer-credit a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 768px) {
+  .terminal {
+    width: 95%;
+    margin: 20px auto;
+    padding: 15px;
+  }
+  /* .terminal-header {
+    flex-direction: column;
+    align-items: center;
+  } */
+
+  .footer-credit {
+    font-size: 15px;
+  }
+}
+@media (max-width: 610px) {
+  .terminal-header {
+    flex-direction: column;
+    align-items: center;
+  }
+  /* .terminal-title{
+    text-align: center;
+    display: block; 
+    width: 100%;
+  } */
+  .terminal-title {
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 0;
+  }
+  .resume-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+@media (max-width: 575px) {
+  .terminal-body {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* .resume-btn {
+    width: 100%; 
+    text-align: center;
+  } */
+  .footer-credit {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 320px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-item {
+    font-size: 12px;
+  }
+  .footer-credit {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,82 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-screen {
+  background-color: #161b22;
+  border-radius: 12px;
+  font-family: "Fira Code", monospace;
+  padding: 50px 20px;
+  text-align: left;
+  max-width: 400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 20px rgba(127, 236, 127, 0.3);
+  border: 1px solid rgba(0, 255, 136, 0.3);
+}
+
+.login-box {
+  background: rgba(23, 25, 30, 0.95);
+  padding: 40px 30px;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 500px;
+  min-height: 230px;
+  box-shadow: 0 0 12px rgba(0, 255, 136, 0.1);
+  border: 1px solid #00ff88;
+  position: relative;
+  transition: all 0.4s ease-in-out;
+  box-sizing: border-box;
+}
+
+.login-line {
+  margin-bottom: 20px;
+}
+
+.prompt {
+  color: #58a6ff;
+}
+
+.login-msg {
+  margin-top: 20px;
+  color: #00e676;
+  font-weight: bold;
+  font-size: 16px;
+  animation: blink 1.5s steps(2, start) infinite;
+}
+
+.fake-input {
+  display: inline-block;
+  width: 200px;
+  height: 35px;
+  font-family: "Fira Code", monospace;
+  font-variant-ligatures: none;
+  color: #00ff88;
+  white-space: nowrap;
+  overflow: hidden;
+  vertical-align: middle;
+  text-align: left;
+}
+
+@keyframes blink {
+  0%,
+  50%,
+  100% {
+    opacity: 1;
+  }
+  25%,
+  75% {
+    opacity: 0;
+  }
+}
