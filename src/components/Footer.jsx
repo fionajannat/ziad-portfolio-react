@@ -3,7 +3,11 @@ function Footer() {
     <>
       <div className="footer-credit" id="footer-credit">
         Developed by my ❤️:
-        <a href="https://github.com/fionajannat" target="_blank">
+        <a
+          href="https://github.com/fionajannat"
+          target="_blank"
+          rel="noreferrer"
+        >
           Fiona E Jannat
         </a>
       </div>
