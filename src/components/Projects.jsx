@@ -1,4 +1,15 @@
+import { useState, useEffect } from "react";
+import { client } from "../sanity/client";
+
 function Projects() {
+  const [projects, setProjects] = useState([]);
+
+  useEffect(() => {
+    client.fetch(`*[_type == "project"]`).then((data) => {
+      console.log(data);
+      setProjects(data);
+    });
+  }, []);
   return (
     <>
       <p>
@@ -7,52 +18,40 @@ function Projects() {
         <span className="command">$ cd projects</span>
       </p>
       <div className="section">
-        <p>
-          💡 <strong>Extension Activity Monitor</strong>-Monitor activities of
-          other installed extensions in Firefox
-          <br />
-          <span className="work-date">May 2020</span> <br />
-          → Privileged Firefox extension that uses the privileged “activityLog”
-          API to monitor the activities of the other installed extensions in
-          Firefox.
-          <br />
-          → Written in Vanilla JavaScript from scratch.
-          <br />
-          → Jest is used for unit testing.
-          <br />→ Travis and Codecov are used for continuous integration and
-          code test coverage respectively.
-        </p>
-      </div>
+        {projects[0]?.projects?.map((project, index) => (
+          <div key={index} className="section">
+            <p>
+              💡 <strong>{project.title}</strong>
+              {project.subtitle && <> - {project.subtitle}</>}
+              <br />
+              {project.title === "Legal Aid" && (
+                <>
+                  {" "}
+                  🏆 Intra-university champion <br />
+                </>
+              )}
+              <span className="work-date">{project.date}</span>
+              <br />
+            </p>
 
-      <div className="section">
-        <p>
-          💡 <strong>Legal Aid</strong>-A cross platform application for
-          legal/law support <br />
-          (🏆 Intra-university champion)
-          <br />
-          <span className="work-date">Feb 2019 - 2020</span> <br />
-          → Legal/Law support from legal experts, connect & book appointments
-          with lawyers etc.
-          <br />
-          → Supported the Web and Android platform.
-          <br />→ <strong>Tech stack</strong>: React Native, Redux, Node.js and
-          Firebase.
-        </p>
-      </div>
+            {project.description?.map((point, i) => (
+              <p key={i}>→ {point}</p>
+            ))}
 
-      <div className="section">
-        <p>
-          💡 <strong>Easy Project Management Tool</strong>-A desktop application
-          to manage one’s personal/office projects
-          <br />
-          <span className="work-date">March 2019</span> <br />
-          → Manage projects by creating projects & tasks, assigning works to
-          employees, managing deadlines, tracking work progress, adding task
-          dependencies etc.
-          <br />
-          → Developed with Java and JavaFx.
-          <br />→ Database configured: MSSQL, MySQL.
-        </p>
+            <p>
+              → <strong>Tech stack</strong>: {project.techStack?.join(", ")}
+            </p>
+
+            {project.githubUrl && (
+              <p>
+                🔗 GitHub:{" "}
+                <a href={project.githubUrl} target="_blank" rel="noreferrer">
+                  View Repository
+                </a>
+              </p>
+            )}
+          </div>
+        ))}
       </div>
     </>
   );

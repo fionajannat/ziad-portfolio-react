@@ -6,8 +6,18 @@ import Education from "../components/Education";
 import Projects from "../components/Projects";
 import ExitText from "../components/ExitText";
 import Footer from "../components/Footer";
+import { useState, useEffect } from "react";
+import { client } from "../sanity/client";
 import "../css/Home.css";
 function Home() {
+  const [hero, setHero] = useState(null);
+
+  useEffect(() => {
+    client.fetch(`*[_type == "hero"][0]`).then((data) => {
+      console.log("HERO RAW DATA:", data);
+      setHero(data);
+    });
+  }, []);
   return (
     <>
       <div className="terminal">
@@ -19,9 +29,15 @@ function Home() {
           </div>
           <span className="terminal-title">ziad@portfolio:~$</span>
           <a
-            href="https://docs.google.com/document/d/1JgXVHJTB1gAmeBuHDvxOJnH7xszBUgDF/edit?tab=t.0"
+            //     href="https://docs.google.com/document/d/1JgXVHJTB1gAmeBuHDvxOJnH7xszBUgDF/edit?tab=t.0"
+            //     className="resume-btn"
+            //     target="_blank"
+            //   >
+            //     📄 Resume
+            href={hero?.resumeUrl}
             className="resume-btn"
             target="_blank"
+            rel="noreferrer"
           >
             📄 Resume
           </a>
@@ -32,8 +48,9 @@ function Home() {
             <span className="prompt">ziad@portfolio:</span>
             <span className="path">~</span>$ <span id="command-text"></span>
             <span className="text">
-              Hi, I'm Atique Ahmed Ziad — Full Stack Developer with 8+ years of
-              experience. Welcome to my terminal.
+              {/* Hi, I'm Atique Ahmed Ziad — Full Stack Developer with 8+ years of
+              experience. Welcome to my terminal. */}
+              {hero?.introText}
             </span>
             <span className="cursor">|</span>
           </p>

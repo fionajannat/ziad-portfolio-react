@@ -1,4 +1,15 @@
+import { useState, useEffect } from "react";
+import { client } from "../sanity/client";
+
 function Skills() {
+  const [skills, setSkills] = useState([]);
+
+  useEffect(() => {
+    client.fetch('*[_type == "skills"][0]').then((data) => {
+      console.log(data);
+      setSkills(data?.items || []);
+    });
+  }, []);
   return (
     <>
       <p>
@@ -9,14 +20,9 @@ function Skills() {
 
       <div className="section">
         <div className="grid">
-          <span>▸ JavaScript</span> <span>▸ Java</span>
-          <span>▸ React</span> <span>▸ Next.js</span> <span>▸ Redux</span>
-          <span>▸ Node.js</span> <span>▸ Express</span> <span>▸ Koa</span>
-          <span>▸ SQL</span> <span>▸ NoSQL</span> <span>▸ Jest</span>
-          <span>▸ Playwright</span> <span>▸ Shopify API</span>
-          <span>▸ Web API</span> <span>▸ GraphQL</span> <span>▸ Git</span>
-          <span>▸ Mercurial</span> <span>▸ Firebase</span>
-          <span>▸ Sanity</span> <span>▸ Docker</span> <span>▸ GCP</span>
+          {skills.map((skill, index) => (
+            <span key={index}>▸ {skill}</span>
+          ))}
         </div>
       </div>
     </>

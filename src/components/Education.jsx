@@ -1,4 +1,13 @@
+import { useState, useEffect } from "react";
+import { client } from "../sanity/client";
+
 function Education() {
+  const [education, setEducation] = useState(null);
+  useEffect(() => {
+    client.fetch('*[_type == "education"][0]').then((data) => {
+      setEducation(data);
+    });
+  }, []);
   return (
     <>
       <div className="section">
@@ -9,10 +18,10 @@ function Education() {
         </p>
         <p>
           👨🏻‍🎓
-          <strong>Ahsanullah University of Science and Technology(AUST)</strong>
+          <strong> {education?.institution} </strong>
           <br />
-          <span className="work-date">Dhaka,BD</span> <br />
-          — BSc in Computer Science and Engineering
+          <span className="work-date">{education?.location}</span> <br />—{" "}
+          {education?.degree}
           <br />
         </p>
       </div>

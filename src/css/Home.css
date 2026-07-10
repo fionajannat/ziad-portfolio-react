@@ -2,19 +2,14 @@ body {
   background-color: #0d0d0d;
   color: #c9d1d9;
   font-family: "Fira Code", monospace;
-  font-size: 16px;
-  line-height: 1.8;
+  font-size: 19px;
+  line-height: 1.9;
   scroll-snap-type: y mandatory;
   overflow-y: auto;
   overflow-x: hidden;
   min-height: 100vh;
-  /* display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start; */
   overflow-x: hidden;
   padding: 40px 10px;
-  /* padding-left: 280px; */
 }
 .terminal {
   margin: 40px auto;
@@ -36,7 +31,6 @@ body {
   align-items: center;
   gap: 8px;
   border-bottom: 1px solid #444;
-  /* position: relative; */
 }
 
 .dot {
@@ -56,13 +50,13 @@ body {
 .green {
   background-color: #27c93f;
 }
-#terminal-sdots {
+#terminal-dots {
   display: flex;
   gap: 5px;
   align-items: center;
 }
 .terminal-title {
-  margin-left: 30%;
+  margin-left: 31%;
   font-weight: bold;
   margin-right: 20px;
   color: #33ff33;
@@ -70,7 +64,7 @@ body {
   white-space: pre-wrap;
   overflow-y: auto;
   max-height: 90vh;
-  font-size: 14px;
+  font-size: 15.5px;
   font-weight: 600;
 }
 
@@ -181,8 +175,6 @@ a:hover {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px 90px;
-  /* grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
-  gap: 10px 90px;; */
   margin-top: 25px;
 }
 
@@ -201,6 +193,7 @@ a:hover {
 .no {
   color: #58a6ff;
 }
+
 .footer-credit {
   position: relative;
   right: 10px;
@@ -227,10 +220,6 @@ a:hover {
     margin: 20px auto;
     padding: 15px;
   }
-  /* .terminal-header {
-    flex-direction: column;
-    align-items: center;
-  } */
 
   .footer-credit {
     font-size: 15px;
@@ -241,11 +230,7 @@ a:hover {
     flex-direction: column;
     align-items: center;
   }
-  /* .terminal-title{
-    text-align: center;
-    display: block; 
-    width: 100%;
-  } */
+
   .terminal-title {
     text-align: center;
     display: flex;
@@ -269,10 +254,6 @@ a:hover {
     grid-template-columns: 1fr;
   }
 
-  /* .resume-btn {
-    width: 100%; 
-    text-align: center;
-  } */
   .footer-credit {
     font-size: 12px;
   }

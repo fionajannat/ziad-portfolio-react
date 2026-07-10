@@ -1,4 +1,14 @@
+import { useState, useEffect } from "react";
+import { client } from "../sanity/client";
+
 function Contact() {
+  const [contact, setContact] = useState(null);
+  useEffect(() => {
+    client.fetch('*[_type == "contact"]').then((data) => {
+      console.log("API CONTACT:", data[0]);
+      setContact(data[0]);
+    });
+  }, []);
   return (
     <>
       <p>
@@ -10,22 +20,25 @@ function Contact() {
         <div className="contact-grid">
           <div className="contact-item">
             📧 Email:
-            <a href="mailto:ziad07rock@gmail.com">ziad07rock@gmail.com</a>
+            <a href={`mailto:${contact?.email}`}>{contact?.email}</a>
           </div>
           <div className="contact-item">
             🔗 Github:
-            <a href="https://github.com/atiqueahmedziad" target="_blank">
+            <a href={contact?.github} target="_blank" rel="noreferrer">
               atiqueahmedziad
             </a>
           </div>
           <div className="contact-item">
             🔗 LinkedIn:
-            <a href="https://linkedin.com/in/atiqueahmedziad" target="_blank">
+            <a href={contact?.linkedin} target="_blank" rel="noreferrer">
               atiqueahmedziad
             </a>
           </div>
           <div className="contact-item">
-            📞 Phone: <span className="no">(+880) 133-029-9700</span>
+            📞 Phone:{" "}
+            <span className="no">
+              <a href={`tel:${contact?.phone}`}>{contact?.phone}</a>
+            </span>
           </div>
         </div>
       </div>
