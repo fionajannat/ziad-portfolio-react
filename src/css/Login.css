@@ -52,7 +52,7 @@ body {
   margin-top: 20px;
   color: #00e676;
   font-weight: bold;
-  font-size: 16px;
+  font-size: 18px;
   animation: blink 1.5s steps(2, start) infinite;
 }
 

@@ -5,53 +5,49 @@ console.log("LoginScreen rendered");
 
 function LoginScreen() {
   const navigate = useNavigate();
-  const loginStr = "viiewer";
-  const passStr = "********";
+  const loginStr = "viewer";
+  const passStr = "*******";
 
   const [loginText, setLoginText] = useState("");
   const [passText, setPassText] = useState("");
   const [accessText, setAccessText] = useState("");
 
   useEffect(() => {
-    console.log("useEffect started");
     let loginIndex = 0;
     let passIndex = 0;
 
-    const typeLogin = () => {
-      if (loginIndex >= loginStr.length) {
-        setTimeout(typePassword, 700);
-        return;
-      }
+    const loginInterval = setInterval(() => {
+      if (loginIndex < loginStr.length) {
+        setLoginText(loginStr.slice(0, loginIndex + 1));
+        loginIndex++;
+      } else {
+        clearInterval(loginInterval);
 
-      setLoginText((prev) => prev + loginStr.charAt(loginIndex));
-      loginIndex++;
-
-      setTimeout(typeLogin, 100);
-    };
-
-    const typePassword = () => {
-      if (passIndex >= passStr.length) {
         setTimeout(() => {
-          setAccessText("Access granted...");
+          const passInterval = setInterval(() => {
+            if (passIndex < passStr.length) {
+              setPassText(passStr.slice(0, passIndex + 1));
+              passIndex++;
+            } else {
+              clearInterval(passInterval);
 
-          setTimeout(() => {
-            navigate("/home");
-          }, 1500);
-        }, 500);
+              setTimeout(() => {
+                setAccessText("Access granted...");
 
-        return;
+                setTimeout(() => {
+                  navigate("/home");
+                }, 1500);
+              }, 500);
+            }
+          }, 100);
+        }, 700);
       }
+    }, 100);
 
-      setPassText((prev) => prev + passStr.charAt(passIndex));
-      passIndex++;
-
-      setTimeout(typePassword, 100);
+    return () => {
+      clearInterval(loginInterval);
     };
-
-    typeLogin();
   }, [navigate]);
-  console.log(loginText);
-
   return (
     <div className="login-screen">
       <div className="login-box">
