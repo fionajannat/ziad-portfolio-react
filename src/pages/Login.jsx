@@ -35,7 +35,7 @@ function LoginScreen() {
                 setAccessText("Access granted...");
 
                 setTimeout(() => {
-                  navigate("/");
+                  navigate("/home");
                 }, 1500);
               }, 500);
             }
