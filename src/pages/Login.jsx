@@ -1,10 +1,8 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 import "../css/Login.css";
 console.log("LoginScreen rendered");
 
-function LoginScreen() {
-  const navigate = useNavigate();
+function LoginScreen({ onLogin }) {
   const loginStr = "viewer";
   const passStr = "*******";
 
@@ -35,7 +33,7 @@ function LoginScreen() {
                 setAccessText("Access granted...");
 
                 setTimeout(() => {
-                  navigate("/home");
+                  onLogin();
                 }, 1500);
               }, 500);
             }
@@ -47,7 +45,7 @@ function LoginScreen() {
     return () => {
       clearInterval(loginInterval);
     };
-  }, [navigate]);
+  }, [onLogin]);
   return (
     <div className="login-screen">
       <div className="login-box">
