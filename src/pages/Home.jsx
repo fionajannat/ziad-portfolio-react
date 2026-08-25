@@ -18,6 +18,7 @@ function Home() {
       setHero(data);
     });
   }, []);
+
   return (
     <>
       <div className="terminal">
